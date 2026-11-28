@@ -32,14 +32,14 @@ class IngestTest extends TestCase{
 		$ingest = new Ingest(new FakeDAL(), $this->makeTestData());
 
 		$color = $this->invokeMethod($ingest, 'generateColor', [[0, 0, 0]]);
-		$this->assertInternalType('array', $color);
+		$this->assertIsArray($color);
 		$this->assertEquals(3, count($color));
 		$this->assertGreaterThanOrEqual(0, $color[0]);
 		$this->assertGreaterThanOrEqual(0, $color[1]);
 		$this->assertGreaterThanOrEqual(0, $color[2]);
 
 		$color = $this->invokeMethod($ingest, 'generateColor', [[255, 255, 255]]);
-		$this->assertInternalType('array', $color);
+		$this->assertIsArray($color);
 		$this->assertEquals(3, count($color));
 		$this->assertGreaterThanOrEqual(127, $color[0]);
 		$this->assertGreaterThanOrEqual(127, $color[1]);
@@ -129,25 +129,25 @@ class IngestTest extends TestCase{
 		$this->assertEquals($allSections, $sections);
 
 		$sections = $this->invokeMethod($ingest, 'removeSectionsForTime', [
-			$allSections, strtotime("0800"), strtotime("1800"), [0], []
+			$allSections, strtotime("0800"), strtotime("1800"), ["Monday"], []
 		]);
 		$this->assertEquals($allSections, $sections);
 
 		$sections = $this->invokeMethod($ingest, 'removeSectionsForTime', [
-			$allSections, strtotime("0800"), strtotime("1800"), [0], [["startTime" => "9:30 AM","endTime" =>
+			$allSections, strtotime("0800"), strtotime("1800"), ["Monday"], [["startTime" => "9:30 AM","endTime" =>
 				"12:00 PM","M"=>"M"]]
 		]);
 		$this->assertEquals($allSections, $sections);
 
 		$sections = $this->invokeMethod($ingest, 'removeSectionsForTime', [
-			$allSections, strtotime("0800"), strtotime("1800"), [0], [["startTime" => "7:30 AM","endTime" =>
+			$allSections, strtotime("0800"), strtotime("1800"), ["Monday"], [["startTime" => "7:30 AM","endTime" =>
 			"12:00 PM","M"=>"M"]]
 		]);
 		$this->assertEquals(1, count($sections));
 		$this->assertEquals([1 => $section2], $sections);
 
 		$sections = $this->invokeMethod($ingest, 'removeSectionsForTime', [
-			$allSections, strtotime("0800"), strtotime("1800"), [0, 4], [["startTime" => "7:30 AM","endTime" =>
+			$allSections, strtotime("0800"), strtotime("1800"), ["Monday", "Thursday"], [["startTime" => "7:30 AM","endTime" =>
 				"12:00 PM","M"=>"M"], ["startTime" => "3:30 PM","endTime" => "5:00 PM","R"=>"R"]]
 		]);
 		$this->assertEquals(0, count($sections));

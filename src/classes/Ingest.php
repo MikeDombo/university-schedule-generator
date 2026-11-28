@@ -326,8 +326,13 @@ class Ingest {
 		$daysWithUnwantedTimes = [];
 		foreach($unwantedTimes as $v){
 			foreach(array_keys($v) as $k2){
-				$intDay = Schedule::intToDay(Schedule::dayToInt($k2));
-				if(!in_array($intDay, $daysWithUnwantedTimes)){
+				$dayInt = Schedule::dayToInt($k2);
+				// Skip keys which are not days (ex. startTime and endTime)
+				if($dayInt === null){
+					continue;
+				}
+				$intDay = Schedule::intToDay($dayInt);
+				if(!in_array($intDay, $daysWithUnwantedTimes, true)){
 					$daysWithUnwantedTimes[] = $intDay;
 				}
 			}
@@ -358,13 +363,18 @@ class Ingest {
 				continue;
 			}
 			foreach($section->meetingTime as $day => $times){
-				if(!in_array($day, $daysWithUnwantedTimes)){
+				if(!in_array($day, $daysWithUnwantedTimes, true)){
 					continue;
 				}
-				foreach($times as $days => $time){
+				foreach($times as $time){
 					foreach($unwantedTimes as $dayVal){
-						foreach($dayVal as $val){
-							if(Schedule::intToDay(Schedule::dayToInt($val)) != $days){
+						foreach($dayVal as $field => $val){
+							// Only compare against the days of the blocked time, not its startTime and endTime
+							if($field === "startTime" || $field === "endTime"){
+								continue;
+							}
+							$dayInt = Schedule::dayToInt($val);
+							if($dayInt === null || Schedule::intToDay($dayInt) !== $day){
 								continue;
 							}
 							else if(strtotime($dayVal["startTime"]) < $time["to"] && strtotime($dayVal["endTime"]) > $time["from"]){
