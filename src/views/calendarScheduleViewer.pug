@@ -27,7 +27,7 @@ mixin makeCalendar(schedule)
 											em #{rowData.title}
 										else
 											| #{rowData.title}
-				h6.crn CRNs: !{schedule.crnList}
+				h6.crn CRNs: #{schedule.crnList}
 
 div.panel-group#calendar-view
 	each pageRow in weekSchedule

@@ -14,7 +14,7 @@ Although there are many customizations that are probably specific to only the Un
 1. Clone this repository
 2. Install dependencies using composer. `php composer.phar install` or `composer install`
 3. Edit `config.php` with the correct installation directory and database login details
-4. Run `importer/importExcel.php` from a web browser to create the database and import all the data
+4. Run `php importExcel.php [path/to/file.xlsx]` from the command line in the `src/importer` directory to create the database and import all the data (or upload a spreadsheet through `importer/upload.php`)
 5. You now have the same installation that I do. If you are running on data that is not from UR, then you may have to change some things.
 
 ## PHP API Documentation

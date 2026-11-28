@@ -487,15 +487,15 @@ $(document).ready(() => {
         c.forEach((v, i) => {
             let $cloned = $("#history-template").clone().removeClass("hide").removeAttr('id');
             $cloned.find(".panel-title").text(v.schedules + " Schedules");
-            let courses = "<ul class='list-group'>";
+            // Course titles come from the history cookie, so add them as text, never as HTML
+            let $courses = $("<ul class='list-group'></ul>");
             Object.keys(v).forEach((key) => {
                 let v2 = v[key];
-                if (typeof v2 === "object" && "Title" in v2) {
-                    courses = courses + "<li class='list-group-item'>" + v2.Title.replace(/\+/g, " ") + "</li>";
+                if (v2 !== null && typeof v2 === "object" && "Title" in v2) {
+                    $courses.append($("<li class='list-group-item'></li>").text(String(v2.Title).replace(/\+/g, " ")));
                 }
             });
-            courses = courses + "</ul>";
-            $cloned.find(".panel-body").html(courses);
+            $cloned.find(".panel-body").empty().append($courses);
             $cloned.find(".btn-load-history").attr('data-history-id', i);
             $("#history").prepend($cloned);
         });
