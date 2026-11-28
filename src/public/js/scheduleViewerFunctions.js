@@ -8,7 +8,7 @@ let createPopover  = (element) => {
     let coursenum = htmlEncode(element.data('coursenum'));
     let fos = htmlEncode(element.data('fos'));
     let prof = htmlEncode(element.data('prof'));
-    let crns = element.data('crns');
+    let crns = htmlEncode(element.data('crns'));
     let coursetitle = htmlEncode(element.data('coursetitle'));
     let html = '<p> ' + fos + ' ' + coursenum + ' with CRN: ' + crns + '</p><p>Professor: ' + prof + '</p>';
     if (element.data('prereg') == "1") {

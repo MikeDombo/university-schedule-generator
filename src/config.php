@@ -28,9 +28,23 @@ define("COLUMNS_PROF_FN", "FIN2");
 define("COLUMNS_PROF_LN", "LASTNAME");
 
 // Update Config
-define("LAST_DATA_UPDATE", "04/05/2019");
+// The last update dates are stored as data in data-info.json (written by importer/upload.php), never as PHP code
 define("UPDATE_DATE_FORMAT", "m/d/Y");
-define("LAST_DATA_FOR_DATE", "Fall 2019");
+define("DATA_INFO_FILE", __DIR__ . "/data-info.json");
+$dataInfo = ["lastDataUpdate" => "04/05/2019", "lastDataForDate" => "Fall 2019"];
+if(is_readable(DATA_INFO_FILE)){
+	$storedDataInfo = json_decode(file_get_contents(DATA_INFO_FILE), true);
+	if(is_array($storedDataInfo)){
+		foreach(array_keys($dataInfo) as $key){
+			if(isset($storedDataInfo[$key]) && is_string($storedDataInfo[$key])){
+				$dataInfo[$key] = $storedDataInfo[$key];
+			}
+		}
+	}
+}
+define("LAST_DATA_UPDATE", $dataInfo["lastDataUpdate"]);
+define("LAST_DATA_FOR_DATE", $dataInfo["lastDataForDate"]);
+unset($dataInfo, $storedDataInfo);
 
 
 /**

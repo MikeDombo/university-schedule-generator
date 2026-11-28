@@ -27,7 +27,7 @@ mixin listViewTable(schedule)
 						em #{row.titleWithDate}
 					else
 						| #{row.titleWithDate}
-	h6 CRNs: !{schedule.crnList}
+	h6 CRNs: #{schedule.crnList}
 
 div.panel-group.hide#list-view
 	each pageRow in listSchedule
