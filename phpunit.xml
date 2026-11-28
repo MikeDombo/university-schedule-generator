@@ -1,15 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <phpunit
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:noNamespaceSchemaLocation="http://schema.phpunit.de/4.5/phpunit.xsd"
+    xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.6/phpunit.xsd"
     backupGlobals="true"
     backupStaticAttributes="false"
-    cacheTokens="false"
     colors="false"
     convertErrorsToExceptions="true"
     convertNoticesToExceptions="true"
     convertWarningsToExceptions="true"
     forceCoversAnnotation="false"
-    mapTestClassNameToCoveredClassName="false"
     processIsolation="false"
     stopOnError="false"
     stopOnFailure="false"
@@ -26,26 +25,19 @@
             <directory suffix="Test.php">test/</directory>
         </testsuite>
     </testsuites>
-	
-	<logging>
-		<log type="coverage-html" target="build/logs/coverage/html" lowUpperBound="35" highLowerBound="70"/>
-		<log type="coverage-clover" target="build/logs/clover.xml"/>
-		<log type="junit" target="build/logs/junit.xml" logIncompleteSkipped="false"/>
-	</logging>
 
-    <filter>
-        <whitelist processUncoveredFilesFromWhitelist="true">
+    <coverage processUncoveredFiles="true">
+        <include>
             <directory suffix=".php">src/classes/</directory>
-			<exclude>
-                <directory suffix=".php">src/importer/</directory>
-            </exclude>
-			<exclude>
-                <file>config.php</file>
-            </exclude>
-            <exclude>
-                <directory suffix=".php">src/vendor/</directory>
-            </exclude>
-        </whitelist>
-    </filter>
+        </include>
+        <report>
+            <html outputDirectory="build/logs/coverage/html" lowUpperBound="35" highLowerBound="70"/>
+            <clover outputFile="build/logs/clover.xml"/>
+        </report>
+    </coverage>
+
+    <logging>
+        <junit outputFile="build/logs/junit.xml"/>
+    </logging>
 
 </phpunit>

@@ -12,10 +12,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v2
-    - name: Xdebug Action
-      uses: MilesChou/docker-xdebug@v1.1.0
+    - uses: actions/checkout@v4
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.3'
+        coverage: xdebug
+        tools: composer:v2
     - name: Install dependencies
-      run: composer require phpunit/phpunit:7.5.20 --working-dir=src/ --prefer-dist --no-progress && composer install --prefer-dist --no-progress --no-suggest --working-dir=src/
+      run: composer install --prefer-dist --no-progress --working-dir=src/ && composer require --dev phpunit/phpunit:^9.6.33 --working-dir=src/ --prefer-dist --no-progress
     - name: Test
       run: src/vendor/bin/phpunit --configuration phpunit.xml --coverage-text --colors=never

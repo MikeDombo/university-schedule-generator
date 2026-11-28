@@ -1,5 +1,10 @@
 {
   "require": {
     "pug-php/pug": "^3.2.0"
+  },
+  "config": {
+    "allow-plugins": {
+      "nodejs-php-fallback/nodejs-php-fallback": false
+    }
   }
 }
